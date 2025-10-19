@@ -1,0 +1,793 @@
+/* ============================================
+   VARIABLES CSS
+   ============================================ */
+:root {
+  /* Colores principales */
+  --main-color: #2563eb;
+  --secondary-color: #7c3aed;
+  --accent-color: #f59e0b;
+  --bg-color: #f8fafc;
+  --bg-dark: #1e293b;
+  --text-color: #1e293b;
+  --text-light: #64748b;
+  --white: #ffffff;
+
+  /* Colores bioéticos */
+  --autonomy-color: #3b82f6;
+  --beneficence-color: #10b981;
+  --nonmaleficence-color: #ef4444;
+  --justice-color: #f59e0b;
+
+  /* Espaciado */
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+  /* Transiciones */
+  --transition: all 0.3s ease-in-out;
+}
+
+/* ============================================
+   ESTILOS GENERALES
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Contenedor general */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* ============================================
+   NAVEGACIÓN
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--white);
+  box-shadow: var(--shadow-md);
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--main-color);
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--main-color);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--main-color);
+  transition: var(--transition);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ============================================
+   SECCIÓN HERO
+   ============================================ */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  margin-top: 70px;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.85;
+  line-height: 1.8;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background-color: var(--white);
+  color: var(--main-color);
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: var(--transition);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hero-button i {
+  margin-left: 0.5rem;
+}
+
+/* ============================================
+   SECCIONES GENERALES
+   ============================================ */
+.section-light,
+.section-dark,
+.section-platonic,
+.section-verdict {
+  padding: var(--spacing-lg) 0;
+}
+
+.section-light {
+  background-color: var(--bg-color);
+}
+
+.section-dark {
+  background-color: var(--bg-dark);
+  color: var(--white);
+}
+
+.section-title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  font-weight: bold;
+}
+
+.section-intro {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--text-light);
+  margin-bottom: var(--spacing-md);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-dark .section-intro {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============================================
+   SECCIÓN TECNOLOGÍA
+   ============================================ */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: var(--spacing-md);
+}
+
+.tech-card {
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.tech-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.tech-icon {
+  font-size: 3rem;
+  color: var(--main-color);
+  margin-bottom: 1rem;
+}
+
+.tech-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.tech-card p {
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+/* ============================================
+   SECCIÓN BIOÉTICA
+   ============================================ */
+.bioethics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: var(--spacing-md);
+}
+
+.bio-card {
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+  border-top: 4px solid;
+}
+
+.bio-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Colores específicos para cada principio */
+.bio-card-autonomy {
+  border-top-color: var(--autonomy-color);
+}
+
+.bio-card-beneficence {
+  border-top-color: var(--beneficence-color);
+}
+
+.bio-card-nonmaleficence {
+  border-top-color: var(--nonmaleficence-color);
+}
+
+.bio-card-justice {
+  border-top-color: var(--justice-color);
+}
+
+.bio-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.bio-card-autonomy .bio-icon {
+  color: var(--autonomy-color);
+}
+
+.bio-card-beneficence .bio-icon {
+  color: var(--beneficence-color);
+}
+
+.bio-card-nonmaleficence .bio-icon {
+  color: var(--nonmaleficence-color);
+}
+
+.bio-card-justice .bio-icon {
+  color: var(--justice-color);
+}
+
+.bio-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.bio-card p {
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+/* ============================================
+   SECCIÓN PLATÓNICA
+   ============================================ */
+.section-platonic {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: var(--white);
+}
+
+.platonic-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.platonic-quote {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.quote-icon {
+  font-size: 2rem;
+  color: var(--accent-color);
+  opacity: 0.6;
+}
+
+.quote-text {
+  font-size: 1.8rem;
+  font-style: italic;
+  margin: 1rem 0;
+  line-height: 1.6;
+}
+
+.platonic-explanation h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--accent-color);
+}
+
+.platonic-explanation p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+}
+
+.platonic-icons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.platonic-icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.platonic-icon-item i {
+  font-size: 2.5rem;
+  color: var(--accent-color);
+}
+
+.platonic-icon-item span {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* ============================================
+   SECCIÓN CONSENTIMIENTO
+   ============================================ */
+.consent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: var(--spacing-md);
+}
+
+.consent-card {
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.consent-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.consent-icon {
+  font-size: 3rem;
+  color: var(--secondary-color);
+  margin-bottom: 1rem;
+}
+
+.consent-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.consent-card p {
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+.consent-verdict {
+  margin-top: var(--spacing-md);
+  padding: 2rem;
+  background-color: #fef3c7;
+  border-left: 4px solid var(--accent-color);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.consent-verdict i {
+  font-size: 2rem;
+  color: var(--accent-color);
+}
+
+.consent-verdict p {
+  color: var(--text-color);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ============================================
+   SECCIÓN VEREDICTO
+   ============================================ */
+.section-verdict {
+  background-color: var(--bg-color);
+}
+
+.verdict-box {
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: var(--spacing-md);
+  border-left: 6px solid var(--main-color);
+}
+
+.verdict-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.verdict-header i {
+  font-size: 2.5rem;
+  color: var(--main-color);
+}
+
+.verdict-header h3 {
+  font-size: 1.8rem;
+  color: var(--text-color);
+}
+
+.verdict-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-light);
+}
+
+.recommendations-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  color: var(--text-color);
+}
+
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.recommendation-item {
+  background-color: var(--white);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  text-align: center;
+}
+
+.recommendation-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.recommendation-item i {
+  font-size: 2.5rem;
+  color: var(--main-color);
+  margin-bottom: 1rem;
+}
+
+.recommendation-item h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+.recommendation-item p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.final-message {
+  text-align: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--main-color) 0%, var(--secondary-color) 100%);
+  color: var(--white);
+  border-radius: 12px;
+  margin-top: var(--spacing-md);
+}
+
+.final-message p {
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.final-message i {
+  margin-right: 0.5rem;
+  color: var(--accent-color);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background-color: var(--bg-dark);
+  color: var(--white);
+  padding: var(--spacing-lg) 0 var(--spacing-md);
+  position: relative;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.footer-brand h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent-color);
+}
+
+.footer-brand p {
+  opacity: 0.8;
+}
+
+.footer-team h4,
+.footer-contact h4 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--accent-color);
+}
+
+.footer-team ul {
+  list-style: none;
+}
+
+.footer-team li {
+  margin-bottom: 0.5rem;
+  opacity: 0.8;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: var(--white);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.social-icons a:hover {
+  background-color: var(--main-color);
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  opacity: 0.7;
+}
+
+/* Botón volver arriba */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  background-color: var(--main-color);
+  color: var(--white);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 999;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-top-btn:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-5px);
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+.fade-in {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+  /* Navegación */
+  .nav-menu {
+    display: none;
+  }
+
+  /* Hero */
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  /* Secciones */
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+  }
+
+  /* Grids */
+  .tech-grid,
+  .bioethics-grid,
+  .consent-grid,
+  .recommendations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Platónica */
+  .quote-text {
+    font-size: 1.3rem;
+  }
+
+  .platonic-icons {
+    flex-direction: column;
+  }
+
+  /* Footer */
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  /* Botón scroll */
+  .scroll-top-btn {
+    bottom: 1rem;
+    right: 1rem;
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+}
